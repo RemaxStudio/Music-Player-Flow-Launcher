@@ -10,6 +10,110 @@ plugins {
     alias(libs.plugins.google.ksp)
     alias(libs.plugins.google.gms.google.services)
     alias(libs.plugins.google.firebase.crashlytics)
+    id("com.launcher.glass.host") version "1.0.13"
+    id("com.remax.launcher-guide") version "0.1.1-debug01"
+}
+
+launcherGuide { generateBridge.set(false) }
+
+// Keep the guide's debug delivery confined to the local channel.
+configurations.named("implementation") {
+    withDependencies { removeAll { it.group == "com.remax" && it.name == "launcher-guide" } }
+}
+
+// Release builds are opt-in; normal local tasks only expose LocalDebug.
+val enableGoogleRelease = providers.gradleProperty("enableGoogleRelease").orNull == "true"
+androidComponents {
+    beforeVariants(selector().all()) { variant ->
+        variant.enable = variant.name == if (enableGoogleRelease) "googleRelease" else "localDebug"
+    }
+}
+
+// Plugin 1.0.13 validates release package IDs against its global delivery.
+// Select the authorized channel before the plugin creates variant dependencies.
+glassHost {
+    targetPackageName.set(if (enableGoogleRelease) "com.online.music.audio.stream.songs.player" else "com.leafmotivation.quizguessoncolor")
+    sdkVersion.set("1.0.0")
+    tag.set(if (enableGoogleRelease) "MusicPlayerFlowLauncherRelease" else "MusicPlayerFlowLauncher")
+    launcherActivityClass.set("com.amberwave.player.HostActivity")
+    appActivityClasses.set(
+        listOf(
+            "com.amberwave.player.HostActivity",
+            "com.amberwave.player.feature.actions.DeleteAudioActivity",
+        ) + if (enableGoogleRelease) emptyList() else listOf("com.remax.launcherguide.LauncherGuideActivity")
+    )
+}
+
+val localDebugGlassSdkVersion = "1.0.2"
+val glassSdkModule = "com.leafmotivation.quizguessoncolor-MusicPlayerFlowLauncher"
+val googleReleaseGlassTargetPackage = "com.online.music.audio.stream.songs.player"
+val googleReleaseGlassSdkModule = "$googleReleaseGlassTargetPackage-MusicPlayerFlowLauncherRelease"
+val googleReleaseGlassSdkVersion = "1.0.0"
+
+// Plugin 1.0.13 has one global sdkVersion. Override only its LocalDebug inputs;
+// keep the AAR and integration ZIP on the same version as the generated facade.
+configurations.configureEach {
+    if (name == "localDebugImplementation") {
+        // AGP creates this variant configuration after the top-level dependencies block.
+        withDependencies {
+            add(project.dependencies.platform("com.glass.launcher:$glassSdkModule-bom:$localDebugGlassSdkVersion"))
+        }
+    }
+    if (name in setOf("localDebugImplementation", "glassLocalDebugAar", "glassLocalDebugIntegration")) {
+        withDependencies {
+            filterIsInstance<org.gradle.api.artifacts.ExternalModuleDependency>()
+                .filter { it.group == "com.glass.launcher" && it.name == glassSdkModule }
+                .forEach { it.version { require(localDebugGlassSdkVersion) } }
+        }
+    }
+    if (name == "googleReleaseImplementation") {
+        withDependencies {
+            add(project.dependencies.platform("com.glass.launcher:$googleReleaseGlassSdkModule-bom:$googleReleaseGlassSdkVersion"))
+        }
+    }
+    if (name in setOf("googleReleaseImplementation", "glassGoogleReleaseAar", "glassGoogleReleaseIntegration")) {
+        withDependencies {
+            filterIsInstance<org.gradle.api.artifacts.ExternalModuleDependency>()
+                .filter { it.group == "com.glass.launcher" && it.name == glassSdkModule }
+                .forEach { original ->
+                    val replacement = project.dependencies.create(
+                        "com.glass.launcher:$googleReleaseGlassSdkModule:$googleReleaseGlassSdkVersion",
+                    ) as org.gradle.api.artifacts.ExternalModuleDependency
+                    replacement.isTransitive = original.isTransitive
+                    // Preserve the plugin's explicit AAR / integration ZIP artifact selectors.
+                    original.artifacts.forEach { artifact ->
+                        replacement.artifact {
+                            name = googleReleaseGlassSdkModule
+                            type = artifact.type
+                            extension = artifact.extension
+                            classifier = artifact.classifier
+                        }
+                    }
+                    remove(original)
+                    add(replacement)
+                }
+        }
+    }
+}
+
+androidComponents {
+    onVariants(selector().withName("localDebug")) {
+        tasks.named<com.launcher.glass.host.GenerateGlassSdkTask>("generateLocalDebugGlassSdk") {
+            sdkVersion.set(localDebugGlassSdkVersion)
+            coordinate.set("com.glass.launcher:$glassSdkModule:$localDebugGlassSdkVersion")
+        }
+    }
+    onVariants(selector().withName("googleRelease")) {
+        tasks.named<com.launcher.glass.host.GenerateGlassSdkTask>("generateGoogleReleaseGlassSdk") {
+            targetPackageName.set(googleReleaseGlassTargetPackage)
+            appActivityClasses.set(listOf(
+                "com.amberwave.player.HostActivity",
+                "com.amberwave.player.feature.actions.DeleteAudioActivity",
+            ))
+            sdkVersion.set(googleReleaseGlassSdkVersion)
+            coordinate.set("com.glass.launcher:$googleReleaseGlassSdkModule:$googleReleaseGlassSdkVersion")
+        }
+    }
 }
 
 @Suppress("UNCHECKED_CAST")
@@ -86,6 +190,13 @@ fun googleServicesPackageName(flavor: String): String? {
 
 val appConfig = extraMap("app")
 val analyticsConfig = extraMap("analytics")
+val adMobConfig = extraMap("admob")
+val adMobUnitConfig = adMobConfig["adUnitIds"] as? Map<String, Any?> ?: emptyMap()
+val gamUnitConfig = extraMap("gam")["adUnitIds"] as? Map<String, Any?> ?: emptyMap()
+val pangleConfig = extraMap("pangle")
+val pangleUnitConfig = pangleConfig["adUnitIds"] as? Map<String, Any?> ?: emptyMap()
+val toponConfig = extraMap("topon")
+val toponUnitConfig = toponConfig["adUnitIds"] as? Map<String, Any?> ?: emptyMap()
 val legalConfig = extraMap("legal")
 
 val resolvedVersionName = appConfig.stringValue("versionName", "1.0.0")
@@ -152,8 +263,42 @@ android {
 
     defaultConfig {
         minSdk = appConfig.intValue("minSdk", 26)
-        targetSdk = appConfig.intValue("targetSdk", 35)
+        targetSdk = appConfig.intValue("targetSdk", 36)
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        manifestPlaceholders["ADMOB_APPLICATION_ID"] = adMobConfig.stringValue("applicationId")
+
+        buildConfigField("String", "ADMOB_APPLICATION_ID", "\"${adMobConfig.stringValue("applicationId")}\"")
+        buildConfigField("String", "ADMOB_SPLASH_ID", "\"${adMobUnitConfig.stringValue("splash")}\"")
+        buildConfigField("String", "ADMOB_BANNER_ID", "\"${adMobUnitConfig.stringValue("banner")}\"")
+        buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"${adMobUnitConfig.stringValue("interstitial")}\"")
+        buildConfigField("String", "ADMOB_NATIVE_ID", "\"${adMobUnitConfig.stringValue("native")}\"")
+        buildConfigField("String", "ADMOB_FULL_NATIVE_ID", "\"${adMobUnitConfig.stringValue("full_native")}\"")
+        buildConfigField("String", "ADMOB_REWARDED_ID", "\"${adMobUnitConfig.stringValue("rewarded")}\"")
+
+        buildConfigField("String", "GAM_SPLASH_ID", "\"${gamUnitConfig.stringValue("splash")}\"")
+        buildConfigField("String", "GAM_BANNER_ID", "\"${gamUnitConfig.stringValue("banner")}\"")
+        buildConfigField("String", "GAM_INTERSTITIAL_ID", "\"${gamUnitConfig.stringValue("interstitial")}\"")
+        buildConfigField("String", "GAM_NATIVE_ID", "\"${gamUnitConfig.stringValue("native")}\"")
+        buildConfigField("String", "GAM_FULL_NATIVE_ID", "\"${gamUnitConfig.stringValue("full_native")}\"")
+        buildConfigField("String", "GAM_REWARDED_ID", "\"${gamUnitConfig.stringValue("rewarded")}\"")
+
+        buildConfigField("String", "PANGLE_APPLICATION_ID", "\"${pangleConfig.stringValue("applicationId")}\"")
+        buildConfigField("String", "PANGLE_SPLASH_ID", "\"${pangleUnitConfig.stringValue("splash")}\"")
+        buildConfigField("String", "PANGLE_BANNER_ID", "\"${pangleUnitConfig.stringValue("banner")}\"")
+        buildConfigField("String", "PANGLE_INTERSTITIAL_ID", "\"${pangleUnitConfig.stringValue("interstitial")}\"")
+        buildConfigField("String", "PANGLE_NATIVE_ID", "\"${pangleUnitConfig.stringValue("native")}\"")
+        buildConfigField("String", "PANGLE_FULL_NATIVE_ID", "\"${pangleUnitConfig.stringValue("full_native")}\"")
+        buildConfigField("String", "PANGLE_REWARDED_ID", "\"${pangleUnitConfig.stringValue("rewarded")}\"")
+
+        buildConfigField("String", "TOPON_APPLICATION_ID", "\"${toponConfig.stringValue("applicationId")}\"")
+        buildConfigField("String", "TOPON_APP_KEY", "\"${toponConfig.stringValue("appKey")}\"")
+        buildConfigField("String", "TOPON_INTERSTITIAL_ID", "\"${toponUnitConfig.stringValue("interstitial")}\"")
+        buildConfigField("String", "TOPON_REWARDED_ID", "\"${toponUnitConfig.stringValue("rewarded")}\"")
+        buildConfigField("String", "TOPON_NATIVE_ID", "\"${toponUnitConfig.stringValue("native")}\"")
+        buildConfigField("String", "TOPON_SPLASH_ID", "\"${toponUnitConfig.stringValue("splash")}\"")
+        buildConfigField("String", "TOPON_FULL_NATIVE_ID", "\"${toponUnitConfig.stringValue("full_native")}\"")
+        buildConfigField("String", "TOPON_BANNER_ID", "\"${toponUnitConfig.stringValue("banner")}\"")
 
         val defaultChannel = analyticsConfig.stringValue("defaultUserChannel", "default")
         buildConfigField("String", "DEFAULT_USER_CHANNEL", "\"$defaultChannel\"")
@@ -289,6 +434,9 @@ room {
 }
 
 dependencies {
+    "localImplementation"("com.remax:launcher-guide:0.1.1-debug01")
+    // The host plugin adds the SDK; its BOM aligns the delivery's supporting modules.
+    "localImplementation"(platform("com.glass.launcher:com.leafmotivation.quizguessoncolor-MusicPlayerFlowLauncher-bom:1.0.0"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -318,9 +466,19 @@ dependencies {
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.1")
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(libs.androidx.uiautomator)
     androidTestImplementation("androidx.room:room-testing:2.8.4")
 
 //    implementation(project(":core"))
     implementation(project(":catalog-sdk"))
-    implementation("com.github.toukaremax:core:1.0.15")
+    implementation("com.github.toukaremax:bill:1.0.60") {
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-android-extensions-runtime")
+        // Glass supplies the renamed AGT adapter/SDK with these same class packages.
+        exclude(group = "com.thinkup.sdk", module = "adapter-tpn-sdm")
+        exclude(group = "com.smartdigimkttech.sdk", module = "smartdigimkttech-sdk")
+    }
+    implementation("com.github.toukaremax:core:1.0.15") {
+        // utilcodex declares this unused legacy runtime, which duplicates Glass's Parcelize classes.
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-android-extensions-runtime")
+    }
 }

@@ -10,29 +10,29 @@ import org.junit.Test
 
 class EventTrackerTest {
     @Test
-    fun `playback error code is reported as string`() {
+    fun `playback error code is numeric and contains no error details`() {
         val parameters = EventTracker.playbackErrorParameters(
             platform = CatalogPlatform.AUDIUS,
             errorCode = 2004,
         )
 
         assertEquals("audius", parameters["platform"])
-        assertEquals("2004", parameters["error_code"])
-        assertTrue(parameters["error_code"] is String)
+        assertEquals(2004, parameters["error_code"])
+        assertTrue(parameters["error_code"] is Int)
     }
 
     @Test
     fun `missing or blank playback error code falls back to 500`() {
         assertEquals(
-            "500",
+            500,
             EventTracker.playbackErrorParameters(CatalogPlatform.JAMENDO, null)["error_code"],
         )
         assertEquals(
-            "500",
+            500,
             EventTracker.playbackErrorParameters(CatalogPlatform.JAMENDO, "")["error_code"],
         )
         assertEquals(
-            "500",
+            500,
             EventTracker.playbackErrorParameters(CatalogPlatform.JAMENDO, "   ")["error_code"],
         )
     }
@@ -66,7 +66,7 @@ class EventTrackerTest {
     }
 
     @Test
-    fun `analytics entry does not dispatch events`() {
+    fun `analytics entry dispatches through Remax ReportDataManager`() {
         val reporter = CapturingReporter()
         ReportDataManager.setReporters(listOf(reporter))
         try {
@@ -76,7 +76,7 @@ class EventTrackerTest {
                 value = "de",
             )
 
-            assertNull(reporter.eventName)
+            assertEquals("music_settings_action", reporter.eventName)
         } finally {
             ReportDataManager.setReporters(emptyList())
         }

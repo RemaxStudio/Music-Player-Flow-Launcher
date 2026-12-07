@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 56dp accent play/pause disc inside a 64dp touch target. -->
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#33000000">
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/lp_ripple_on_accent">
     <item
         android:bottom="4dp"
         android:left="4dp"

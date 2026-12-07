@@ -1,0 +1,135 @@
+{
+  "source": "https://www.figma.com/design/lkBu5TkmjDKM97E5K0yX4j/?node-id=188-2650",
+  "product": "Music Player Flow Launcher",
+  "downloadMethod": "Chrome Figma UI PNG export at 3x",
+  "assets": [
+    {
+      "node": "189:2738",
+      "name": "guide1_bg",
+      "download": "/Users/chuanyue/Downloads/guide1_bg (2).png",
+      "size": [
+        1125,
+        2436
+      ],
+      "file": "guide1_bg.png",
+      "sha256": "95d1f576340f585b4d8e11577be0f9e503c339266ef1425ecf2b1fcad9c03cdf",
+      "scale": 3,
+      "alphaRange": [
+        255,
+        255
+      ]
+    },
+    {
+      "node": "189:2747",
+      "name": "guide_title",
+      "download": "/Users/chuanyue/Downloads/guide_title (2).png",
+      "size": [
+        1029,
+        384
+      ],
+      "file": "guide_title.png",
+      "sha256": "63ab1e7a1d47d3e0ca348caff60a0863f357449946c74ef59b1e7849efe6bb1c",
+      "scale": 3,
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "node": "189:2752",
+      "name": "guide_hand",
+      "download": "/Users/chuanyue/Downloads/guide_hand (2).png",
+      "size": [
+        210,
+        225
+      ],
+      "file": "guide_hand.png",
+      "sha256": "4af07c86a51362a59202d0381724152338852ad80eeeeda74ad03bed8f7df4b8",
+      "scale": 3,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "node": "189:2755",
+      "name": "guide2_bg",
+      "download": "/Users/chuanyue/Downloads/guide2_bg (1).png",
+      "size": [
+        1125,
+        2436
+      ],
+      "file": "guide2_bg.png",
+      "sha256": "c8521561151fb2bded4e25d4036f85a3172c99050c6d85b56c37726138593ccd",
+      "scale": 3,
+      "alphaRange": [
+        223,
+        255
+      ]
+    },
+    {
+      "node": "189:2806",
+      "name": "guide2_phone",
+      "download": "/Users/chuanyue/Downloads/guide2_phone (1).png",
+      "size": [
+        366,
+        366
+      ],
+      "file": "guide2_phone.png",
+      "sha256": "ef21c28ef963abdfc28024951015f8c5b44c655f1db01f830197a5cfe0017a90",
+      "scale": 3,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "node": "189:2730",
+      "name": "guide_popup_illustration",
+      "download": "/Users/chuanyue/Downloads/guide_popup_illustration.png",
+      "size": [
+        312,
+        312
+      ],
+      "file": "guide_popup_illustration.png",
+      "sha256": "afff14f7dc6e6673705c9a3e4f2b79102132c757ae8c05e7bf86ba70c4fbde5b",
+      "scale": 3,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "node": "189:2661",
+      "name": "guide_loading_icon",
+      "download": "/Users/chuanyue/Downloads/guide_loading_icon (1).png",
+      "size": [
+        330,
+        330
+      ],
+      "file": "guide_loading_icon.png",
+      "sha256": "c082a434b61f67c5214ffc44e7769d661ebe504193e09be42ec1fc832be51859",
+      "scale": 3,
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "node": "189:2654",
+      "name": "guide_loading_bg",
+      "download": "/Users/chuanyue/Downloads/guide_loading_bg (1).png",
+      "size": [
+        1125,
+        2436
+      ],
+      "file": "guide_loading_bg.png",
+      "sha256": "746bde6c2fd594350f1a86a19a42ac66e05c9ef457e4ce310b4c4c12004978ad",
+      "scale": 3,
+      "alphaRange": [
+        255,
+        255
+      ]
+    }
+  ]
+}

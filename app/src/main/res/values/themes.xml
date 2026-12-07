@@ -38,6 +38,8 @@
         <item name="elevationOverlayEnabled">false</item>
         <item name="colorControlNormal">@color/lp_icon</item>
         <item name="colorControlHighlight">@color/lp_overlay_pressed</item>
+        <item name="selectableItemBackgroundBorderless">@drawable/bg_lp_icon_ripple</item>
+        <item name="android:selectableItemBackgroundBorderless">@drawable/bg_lp_icon_ripple</item>
         <item name="android:textColorPrimary">@color/lp_on_surface</item>
         <item name="android:textColorSecondary">@color/lp_on_surface_variant</item>
         <item name="android:textColorHint">@color/lp_on_surface_variant</item>

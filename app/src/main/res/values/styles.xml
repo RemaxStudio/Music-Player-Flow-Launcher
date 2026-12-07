@@ -225,7 +225,7 @@
         <item name="iconSize">18dp</item>
         <item name="iconPadding">8dp</item>
         <item name="shapeAppearance">@style/ShapeAppearance.LocalPure.Full</item>
-        <item name="rippleColor">@color/lp_overlay_pressed</item>
+        <item name="rippleColor">@color/lp_ripple_on_accent</item>
     </style>
 
     <!-- Full-width primary pill with the play glyph pinned to the start (Play all / Play popular). -->
@@ -255,6 +255,7 @@
 
     <!-- Destructive confirmation (Delete playlist). -->
     <style name="Widget.LocalPure.Button.Destructive">
+        <item name="rippleColor">@color/lp_overlay_pressed</item>
         <item name="backgroundTint">@color/lp_destructive_container</item>
         <item name="android:textColor">@color/lp_on_destructive_container</item>
         <item name="android:textAppearance">@style/TextAppearance.LocalPure.Label.Medium</item>
@@ -282,8 +283,9 @@
 
     <style name="Widget.LocalPure.Button.Dialog" parent="Widget.LocalPure.Button.Text" />
 
-    <!-- 48dp icon button with an unbounded ripple; icon tint comes from colorControlNormal. -->
+    <!-- 48dp icon button with circular, bounded touch feedback. -->
     <style name="Widget.LocalPure.IconButton" parent="Widget.Material3.Button.IconButton">
+        <item name="shapeAppearance">@style/ShapeAppearance.LocalPure.Full</item>
         <item name="android:minWidth">48dp</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:insetTop">0dp</item>

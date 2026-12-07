@@ -1,0 +1,36 @@
+{
+  "paid": {
+    "home_bottom_native": 1,
+    "search_result_bottom_native": 1,
+    "recommended_music_bottom_native": 1,
+    "local_music_bottom_native": 1,
+    "artist_detail_bottom_native": 1,
+    "playlist_detail_bottom_native": 1,
+    "favorites_bottom_native": 1,
+    "settings_bottom_native": 1,
+    "home_recommended_more_entry_interstitial": 1,
+    "home_local_playlists_entry_interstitial": 1,
+    "home_favorites_entry_interstitial": 1,
+    "home_playlist_entry_interstitial": 1,
+    "artist_list_name_entry_interstitial": 1,
+    "player_artist_name_entry_interstitial": 1,
+    "song_info_artist_entry_interstitial": 1
+  },
+  "organic": {
+    "home_bottom_native": 1,
+    "search_result_bottom_native": 1,
+    "recommended_music_bottom_native": 1,
+    "local_music_bottom_native": 1,
+    "artist_detail_bottom_native": 1,
+    "playlist_detail_bottom_native": 1,
+    "favorites_bottom_native": 1,
+    "settings_bottom_native": 0,
+    "home_recommended_more_entry_interstitial": 1,
+    "home_local_playlists_entry_interstitial": 0,
+    "home_favorites_entry_interstitial": 0,
+    "home_playlist_entry_interstitial": 1,
+    "artist_list_name_entry_interstitial": 0,
+    "player_artist_name_entry_interstitial": 0,
+    "song_info_artist_entry_interstitial": 0
+  }
+}

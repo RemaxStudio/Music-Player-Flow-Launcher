@@ -1,11 +1,52 @@
 ext {
+    // AdMob配置
+    admob = [applicationId: "ca-app-pub-3940256099942544~3347511713", // 测试应用ID，请替换为实际的AdMob应用ID
+             adUnitIds    : [banner      : "ca-app-pub-3940256099942544/9214589741",        // 横幅广告测试ID
+                             interstitial: "ca-app-pub-3940256099942544/1033173712", // 插页广告测试ID
+                             splash      : "ca-app-pub-3940256099942544/9257395921",       // 开屏广告测试ID
+                             native      : "ca-app-pub-3940256099942544/2247696110",        // 原生广告测试ID
+                             full_native : "ca-app-pub-3940256099942544/2247696110",        // 全屏原生广告测试ID
+                             rewarded    : "ca-app-pub-3940256099942544/5224354917"         // 激励广告测试ID
+             ]]
+
+    // Google Ad Manager 配置（官方测试 ID）
+    gam = [adUnitIds: [banner      : "/21775744923/example/adaptive-banner",
+                       interstitial: "/21775744923/example/interstitial",
+                       splash      : "/21775744923/example/app-open",
+                       native      : "/21775744923/example/native",
+                       full_native : "/21775744923/example/native",
+                       rewarded    : "/21775744923/example/rewarded"
+    ]]
+
+    // Pangle配置
+    pangle = [applicationId: "8025677", // Pangle测试应用ID
+              adUnitIds    : [splash      : "890000078",        // 开屏广告测试ID（竖屏）
+                              banner      : "980099802",        // 横幅广告测试ID（320x50）
+                              interstitial: "980088188",       // 插页广告测试ID（竖屏）
+                              native      : "980088216",        // 原生广告测试ID
+                              full_native : "980088216",        // 全屏原生广告测试ID
+                              rewarded    : "980088192"         // 激励视频测试ID（竖屏）
+              ]]
+
+    // TopOn配置
+    topon = [applicationId: "a5aa1f9deda26d",           // TopOn 应用 ID（需替换为实际值）
+             appKey       : "4f7b9ac17decb9babec83aac078742c7",          // TopOn 应用密钥（需替换为实际值）
+             adUnitIds    : [interstitial: "b5baca53984692",  // 插页广告位 ID（需替换为实际值）
+                             rewarded    : "b5b449fb3d89d7",  // 激励广告位 ID
+                             native      : "b5aa1fa2cae775",  // 原生广告位 ID（需替换为实际值）
+                             splash      : "b5bea7cc9a4497",  // 开屏广告位 ID（需替换为实际值）
+                             full_native : "b5aa1fa501d9f6",  // 全屏原生广告位 ID（需替换为实际值）
+                             banner      : "b5baca4f74c3d8"]  // 横幅广告位 ID（需替换为实际值）
+    ]
+
+
     // 应用版本配置
     app = [applicationId: "com.leafmotivation.quizguessoncolor",
-           compileSdk   : 35,
+           compileSdk   : 36,
            minSdk       : 26,
-           targetSdk    : 35,
-           versionCode  : 1,
-           versionName  : "1.0.0",
+           targetSdk    : 36,
+           versionCode  : 2,
+           versionName  : "1.0.1",
            feedbackEmail: "fajr.appco@gmail.com"]
 
     // 设置页法律链接集中配置，业务层不会硬编码站点地址。

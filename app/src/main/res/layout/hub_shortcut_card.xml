@@ -6,7 +6,7 @@
     android:background="@drawable/bg_hub_shortcut_neutral"
     android:clickable="true"
     android:focusable="true"
-    android:foreground="?attr/selectableItemBackground">
+    android:foreground="@drawable/fg_hub_shortcut_ripple">
 
     <ImageView
         android:id="@+id/artwork"

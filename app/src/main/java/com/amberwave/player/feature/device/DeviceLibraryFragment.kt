@@ -66,14 +66,13 @@ class DeviceLibraryFragment : ViewBindingFragment<FragmentDeviceLibraryBinding>(
         super.onCreate(savedInstanceState)
         permissionGate.restore(savedInstanceState)
         if (savedInstanceState == null) EventTracker.screenView(EventTracker.Screen.LOCAL_MUSIC)
-        requireActivity().loadRequestedPostNavigationInterstitial(
-            savedInstanceState,
-            condition = { permissionGate.isGranted() },
-            position = TAG,
-        )
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        loadRequestedPostNavigationInterstitial(
+            savedInstanceState,
+            condition = { permissionGate.isGranted() },
+        )
         binding.toolbar.setNavigationOnClickListener { navigator.navigateUp() }
         ViewCompat.setOnApplyWindowInsetsListener(binding.localMusicRoot) { root, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -194,7 +193,7 @@ class DeviceLibraryFragment : ViewBindingFragment<FragmentDeviceLibraryBinding>(
         if (state.hasPermission && state.tracks.isNotEmpty() &&
             AdSlotSwitchController.isEnabled(AdSwitchKey.LOCAL_MUSIC_BOTTOM_NATIVE)
         ) {
-            bottomAdController?.loadOnce(position = TAG)
+            bottomAdController?.loadOnce(position = AdSwitchKey.LOCAL_MUSIC_BOTTOM_NATIVE)
         }
     }
 

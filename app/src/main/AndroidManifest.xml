@@ -23,18 +23,15 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.LocalPure">
+        <!-- Keep music state outside the SDK launcher's singleTask back stack. -->
         <activity
             android:name=".HostActivity"
             android:exported="true"
+            android:launchMode="singleTask"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize">
-            <!-- Launcher SDK 移除后，由 HostActivity 直接作为系统默认启动入口。 -->
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:taskAffinity="${applicationId}.music"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- Glass SDK 提供唯一图标入口，完成启动流程后通过 glassHost 打开 HostActivity。 -->
         <activity
             android:name=".feature.actions.DeleteAudioActivity"
             android:excludeFromRecents="true"

@@ -1,0 +1,284 @@
+{
+  "source_bundle": "Music Player Flow Launcher-5.1.4",
+  "figma_url": "https://www.figma.com/design/lkBu5TkmjDKM97E5K0yX4j/?node-id=188-2650",
+  "images": [
+    {
+      "output": "images/guide1_bg.webp",
+      "source": "figma-new-guide/guide1_bg.png",
+      "source_sha256": "95d1f576340f585b4d8e11577be0f9e503c339266ef1425ecf2b1fcad9c03cdf",
+      "source_size": [
+        1125,
+        2436
+      ],
+      "size": [
+        1125,
+        2436
+      ],
+      "operations": [
+        "flatten on black"
+      ],
+      "bytes": 71464
+    },
+    {
+      "output": "images/guide_title.webp",
+      "source": "figma-new-guide/guide_title.png",
+      "source_sha256": "63ab1e7a1d47d3e0ca348caff60a0863f357449946c74ef59b1e7849efe6bb1c",
+      "source_size": [
+        1029,
+        384
+      ],
+      "size": [
+        827,
+        310
+      ],
+      "operations": [
+        "aspect-preserving resize, centered transparent padding"
+      ],
+      "bytes": 75272
+    },
+    {
+      "output": "images/guide_hand.webp",
+      "source": "figma-new-guide/guide_hand.png",
+      "source_sha256": "4af07c86a51362a59202d0381724152338852ad80eeeeda74ad03bed8f7df4b8",
+      "source_size": [
+        210,
+        225
+      ],
+      "size": [
+        187,
+        217
+      ],
+      "operations": [
+        "aspect-preserving resize, centered transparent padding"
+      ],
+      "bytes": 7848
+    },
+    {
+      "output": "images/guide_loading_bg.webp",
+      "source": "figma-new-guide/guide_loading_bg.png",
+      "source_sha256": "746bde6c2fd594350f1a86a19a42ac66e05c9ef457e4ce310b4c4c12004978ad",
+      "source_size": [
+        1125,
+        2436
+      ],
+      "size": [
+        1122,
+        2436
+      ],
+      "operations": [
+        "flatten on black",
+        "aspect-preserving center crop"
+      ],
+      "bytes": 76334
+    },
+    {
+      "output": "images/guide_loading_icon.webp",
+      "source": "figma-new-guide/guide_loading_icon.png",
+      "source_sha256": "c082a434b61f67c5214ffc44e7769d661ebe504193e09be42ec1fc832be51859",
+      "source_size": [
+        330,
+        330
+      ],
+      "size": [
+        306,
+        306
+      ],
+      "operations": [
+        "aspect-preserving resize, centered transparent padding"
+      ],
+      "bytes": 17396
+    },
+    {
+      "output": "images/guide2_bg.webp",
+      "source": "figma-new-guide/guide2_bg.png",
+      "source_sha256": "c8521561151fb2bded4e25d4036f85a3172c99050c6d85b56c37726138593ccd",
+      "source_size": [
+        1125,
+        2436
+      ],
+      "size": [
+        1125,
+        2436
+      ],
+      "operations": [
+        "flatten on black"
+      ],
+      "bytes": 167612
+    },
+    {
+      "output": "images/guide2_phone.webp",
+      "source": "figma-new-guide/guide2_phone.png",
+      "source_sha256": "ef21c28ef963abdfc28024951015f8c5b44c655f1db01f830197a5cfe0017a90",
+      "source_size": [
+        366,
+        366
+      ],
+      "size": [
+        366,
+        366
+      ],
+      "operations": [],
+      "bytes": 35336
+    },
+    {
+      "output": "images/guide_popup_illustration.webp",
+      "source": "figma-new-guide/guide_popup_illustration.png",
+      "source_sha256": "afff14f7dc6e6673705c9a3e4f2b79102132c757ae8c05e7bf86ba70c4fbde5b",
+      "source_size": [
+        312,
+        312
+      ],
+      "size": [
+        302,
+        275
+      ],
+      "operations": [
+        "aspect-preserving resize, centered transparent padding"
+      ],
+      "bytes": 22100
+    },
+    {
+      "output": "images/guide_legacy_bg.webp",
+      "source": "mipmap-xxhdpi/novi_guide_game_bg.png",
+      "source_sha256": "3f8919d77491ffd8f1ab002987acf01697194852b8e13f56764bef03193fa8a1",
+      "source_size": [
+        1080,
+        2376
+      ],
+      "size": [
+        1080,
+        2376
+      ],
+      "operations": [
+        "flatten on black"
+      ],
+      "bytes": 105746
+    },
+    {
+      "output": "images/guide_legacy_character.webp",
+      "source": "mipmap-xxhdpi/novi_guide2_image.png",
+      "source_sha256": "54f1daeedc4f4f866e063cade0ff5943ce88a8ced8b51d35afa7522bce8c5624",
+      "source_size": [
+        354,
+        354
+      ],
+      "size": [
+        354,
+        354
+      ],
+      "operations": [],
+      "bytes": 33826
+    },
+    {
+      "output": "images/guide_legacy_phone.webp",
+      "source": "mipmap-xxhdpi/novi_guide2_image2.png",
+      "source_sha256": "16b1879a7abbff17d3849cd25666292807e92ae9f0baca84cff9e97cbe945d47",
+      "source_size": [
+        868,
+        1211
+      ],
+      "size": [
+        868,
+        1211
+      ],
+      "operations": [],
+      "bytes": 44660
+    },
+    {
+      "output": "images/guide_legacy_row_selected.webp",
+      "source": "mipmap-xxhdpi/novi_b_guide_game_cell_bg_def.png",
+      "source_sha256": "68e7e7fa791d74c9b7589dfb753f03dab382de55a81ca4924d445c4c158ff8ef",
+      "source_size": [
+        750,
+        126
+      ],
+      "size": [
+        750,
+        126
+      ],
+      "operations": [
+        "use supplied filled-radio selected row; white background matches orange selected text"
+      ],
+      "bytes": 1346
+    },
+    {
+      "output": "images/guide_legacy_row_other.webp",
+      "source": "mipmap-xxhdpi/novi_guide_game_cell_bg_other.png",
+      "source_sha256": "6361ff0afd1983c6f4a6bfec80f50ea3da2da65ae4f4145c218191373fd631b1",
+      "source_size": [
+        875,
+        146
+      ],
+      "size": [
+        875,
+        146
+      ],
+      "operations": [],
+      "bytes": 2234
+    },
+    {
+      "output": "images/guide_legacy_home_screen.webp",
+      "source": "mipmap-xxhdpi/novi_guide4_image_page4.png",
+      "source_sha256": "1231ca92935930406ecdc982d7fc52fa17b6e0e2c7fdc5629b9de3c506108470",
+      "source_size": [
+        744,
+        818
+      ],
+      "size": [
+        744,
+        818
+      ],
+      "operations": [],
+      "bytes": 26208
+    },
+    {
+      "output": "images/guide_legacy_ic_home_app.webp",
+      "source": "mipmap-xxhdpi/novi_icon_homeapp.png",
+      "source_sha256": "1c749531f511467a31948a46f430beb0533490bad72fd2a307afde8906c583ff",
+      "source_size": [
+        236,
+        236
+      ],
+      "size": [
+        236,
+        236
+      ],
+      "operations": [],
+      "bytes": 3216
+    },
+    {
+      "output": "images/guide_legacy_btn_main.png",
+      "source": "mipmap-xxhdpi/novi_btn_main_bg.9.png",
+      "source_sha256": "79c1f28cabfcfb258e64aa25e9d604acc290af3d3f3b0ad058733363d3748861",
+      "source_size": [
+        499,
+        178
+      ],
+      "size": [
+        497,
+        176
+      ],
+      "operations": [
+        "strip original 1px nine-patch border; plugin regenerates stretch markers"
+      ],
+      "bytes": 2801
+    },
+    {
+      "output": "images/guide_legacy_btn_sec.png",
+      "source": "mipmap-xxhdpi/novi_btn_sec_bg.9.png",
+      "source_sha256": "47515fcaa02afd634a7639ea09983a99ed322139d5c2651ce706f423b494d935",
+      "source_size": [
+        499,
+        178
+      ],
+      "size": [
+        497,
+        176
+      ],
+      "operations": [
+        "strip original 1px nine-patch border; plugin regenerates stretch markers"
+      ],
+      "bytes": 2834
+    }
+  ]
+}

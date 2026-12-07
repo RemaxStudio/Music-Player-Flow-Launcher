@@ -150,7 +150,7 @@ class SearchFragment : ViewBindingFragment<FragmentSearchBinding>(FragmentSearch
             nativeAdRequested = true
             // 用户获得搜索结果后再加载，避免刚进入输入页就用广告挤压可用空间。
             if (AdSlotSwitchController.isEnabled(AdSwitchKey.SEARCH_RESULT_BOTTOM_NATIVE)) {
-                requireActivity().loadNative(binding.adContainer, position = TAG)
+                requireActivity().loadNative(binding.adContainer, position = AdSwitchKey.SEARCH_RESULT_BOTTOM_NATIVE)
             }
         }
         analyticsReporter.report(state)

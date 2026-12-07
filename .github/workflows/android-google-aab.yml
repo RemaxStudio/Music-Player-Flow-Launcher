@@ -28,6 +28,10 @@ jobs:
       KOTLIN_DAEMON_JVM_ARGS: -Xmx1024m
       # Core SDK 仍托管在私有 ReMax GitHub Packages 仓库。复用现有
       # Secrets 的值，但在 Gradle 侧使用与 Launcher 解耦后的通用变量名。
+      GLASS_MAVEN_USERNAME: ${{ secrets.GLASS_MAVEN_USERNAME }}
+      GLASS_MAVEN_PASSWORD: ${{ secrets.GLASS_MAVEN_PASSWORD }}
+      LAUNCHER_GUIDE_MAVEN_USERNAME: ${{ secrets.LAUNCHER_GUIDE_MAVEN_USERNAME }}
+      LAUNCHER_GUIDE_MAVEN_PASSWORD: ${{ secrets.LAUNCHER_GUIDE_MAVEN_PASSWORD }}
       REMAX_SDK_GITHUB_USER: ${{ secrets.LAUNCHER_SDK_GITHUB_USER }}
       REMAX_SDK_GITHUB_TOKEN: ${{ secrets.LAUNCHER_SDK_GITHUB_TOKEN }}
       # Google 渠道上传密钥与签名信息（别名、密码、证书指纹）都保存在仓库中；
@@ -37,7 +41,7 @@ jobs:
       NEW_KEY_ALIAS: musicplayerflow
 
     steps:
-      - name: Verify Core SDK credentials
+      - name: Verify SDK credentials
         shell: bash
         run: |
           set -euo pipefail
@@ -46,6 +50,12 @@ jobs:
             echo "Configure repository secrets LAUNCHER_SDK_GITHUB_USER and LAUNCHER_SDK_GITHUB_TOKEN." >&2
             exit 1
           fi
+          for credential in GLASS_MAVEN_USERNAME GLASS_MAVEN_PASSWORD LAUNCHER_GUIDE_MAVEN_USERNAME LAUNCHER_GUIDE_MAVEN_PASSWORD; do
+            if [ -z "${!credential:-}" ]; then
+              echo "Missing repository secret: $credential" >&2
+              exit 1
+            fi
+          done
 
       - name: Checkout requested ref
         uses: actions/checkout@v4
@@ -216,6 +226,7 @@ jobs:
         run: |
           set -euo pipefail
           COMMON_GRADLE_ARGS=(
+            -PenableGoogleRelease=true
             "-Dorg.gradle.jvmargs=${GRADLE_JVM_ARGS}"
             "-Dkotlin.daemon.jvmargs=${KOTLIN_DAEMON_JVM_ARGS}"
             --max-workers=1
@@ -236,6 +247,7 @@ jobs:
           set -euo pipefail
 
           COMMON_GRADLE_ARGS=(
+            -PenableGoogleRelease=true
             "-Dorg.gradle.jvmargs=${GRADLE_JVM_ARGS}"
             "-Dkotlin.daemon.jvmargs=${KOTLIN_DAEMON_JVM_ARGS}"
             --max-workers=1
@@ -279,6 +291,11 @@ jobs:
           fi
 
           echo "target_aab=$TARGET_AAB" >> "$GITHUB_OUTPUT"
+
+      - name: Remove embedded mapping and verify signed AAB
+        env:
+          TARGET_AAB: ${{ steps.rename_aab.outputs.target_aab }}
+        run: python3 scripts/prepare-aab-artifact.py "$TARGET_AAB" "$SIGNING_PROPERTIES_PATH"
 
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4

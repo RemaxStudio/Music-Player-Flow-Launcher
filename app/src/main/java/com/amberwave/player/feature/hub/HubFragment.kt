@@ -179,7 +179,7 @@ class HubFragment : ViewBindingFragment<FragmentHubBinding>(FragmentHubBinding::
             },
         )
         if (state.canRequestBottomAd && AdSlotSwitchController.isEnabled(AdSwitchKey.HOME_BOTTOM_NATIVE)) {
-            bottomAdController?.loadOnce(position = TAG)
+            bottomAdController?.loadOnce(position = AdSwitchKey.HOME_BOTTOM_NATIVE)
         }
     }
 

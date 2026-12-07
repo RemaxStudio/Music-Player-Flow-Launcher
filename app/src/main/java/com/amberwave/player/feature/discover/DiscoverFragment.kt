@@ -59,10 +59,10 @@ class DiscoverFragment :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) EventTracker.screenView(EventTracker.Screen.RECOMMENDED)
-        requireActivity().loadRequestedPostNavigationInterstitial(savedInstanceState, position = TAG)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        loadRequestedPostNavigationInterstitial(savedInstanceState)
         binding.toolbar.setNavigationOnClickListener { navigator.navigateUp() }
         ViewCompat.setOnApplyWindowInsetsListener(binding.recommendedRoot) { root, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -144,7 +144,7 @@ class DiscoverFragment :
         renderMiniPlayer(state.miniPlayer)
         if (!state.isInitialLoading && AdSlotSwitchController.isEnabled(AdSwitchKey.RECOMMENDED_MUSIC_BOTTOM_NATIVE)) {
             // 初始化完成后最多请求一次；加载失败由控制器收起底部广告容器。
-            bottomAdController?.loadOnce(position = TAG)
+            bottomAdController?.loadOnce(position = AdSwitchKey.RECOMMENDED_MUSIC_BOTTOM_NATIVE)
         }
     }
 

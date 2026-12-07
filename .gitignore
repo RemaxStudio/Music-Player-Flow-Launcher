@@ -19,3 +19,6 @@ local.properties
 /.novi-sdk/
 
 # Google 渠道的 google-services.json、上传密钥和签名信息都提交到仓库，不在此忽略。
+
+# Kotlin compiler caches and daemon error logs.
+.kotlin/

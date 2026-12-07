@@ -87,10 +87,10 @@ class CreatorFragment : ViewBindingFragment<FragmentCreatorBinding>(FragmentCrea
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) EventTracker.screenView(EventTracker.Screen.ARTIST)
-        requireActivity().loadRequestedPostNavigationInterstitial(savedInstanceState, position = TAG)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        loadRequestedPostNavigationInterstitial(savedInstanceState)
         if (artistRequest.artistId.isBlank()) {
             toast(R.string.artist_load_failed)
             navigator.navigateUp()
@@ -207,7 +207,7 @@ class CreatorFragment : ViewBindingFragment<FragmentCreatorBinding>(FragmentCrea
         if (!state.isInitialLoading && (state.details != null || state.tracks.isNotEmpty()) &&
             AdSlotSwitchController.isEnabled(AdSwitchKey.ARTIST_DETAIL_BOTTOM_NATIVE)
         ) {
-            bottomAdController?.loadOnce(position = TAG)
+            bottomAdController?.loadOnce(position = AdSwitchKey.ARTIST_DETAIL_BOTTOM_NATIVE)
         }
     }
 

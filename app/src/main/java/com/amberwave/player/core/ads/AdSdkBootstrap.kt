@@ -1,10 +1,26 @@
 package com.amberwave.player.core.ads
 
 import android.app.Application
+import com.android.common.bill.ads.log.AdLogger
+import com.amberwave.player.BuildConfig
+import com.amberwave.player.integration.ad.LcbAdInitializer
+import net.corekit.core.controller.ChannelUserController
+import net.corekit.core.log.CoreLogger
 
-/** 广告 SDK 已移除；保留稳定入口，避免应用初始化与具体广告实现再次耦合。 */
 object AdSdkBootstrap {
+    /** Runs before Core's ContentProvider; unknown attribution must not imply a paid user. */
+    fun attachBaseContext() {
+        CoreLogger.setLogEnabled(BuildConfig.DEBUG)
+        AdLogger.setLogEnabled(BuildConfig.DEBUG)
+        ChannelUserController.setDefaultChannel("natural")
+    }
 
-    @Suppress("UNUSED_PARAMETER")
-    fun initialize(application: Application) = Unit
+    fun onAttribution(organic: Boolean) {
+        ChannelUserController.forceSetChannel(
+            if (organic) ChannelUserController.UserChannelType.NATURAL
+            else ChannelUserController.UserChannelType.PAID,
+        )
+    }
+
+    fun initialize(application: Application) = LcbAdInitializer.initialize(application)
 }

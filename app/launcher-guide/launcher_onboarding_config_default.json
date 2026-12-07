@@ -1,0 +1,16 @@
+{
+  "paid": {
+    "enabled": true,
+    "voice_enabled": true,
+    "skip_top_left_enabled": true,
+    "cta_animation_enabled": true,
+    "retry_popup_enabled": true
+  },
+  "organic": {
+    "enabled": false,
+    "voice_enabled": false,
+    "skip_top_left_enabled": false,
+    "cta_animation_enabled": false,
+    "retry_popup_enabled": false
+  }
+}

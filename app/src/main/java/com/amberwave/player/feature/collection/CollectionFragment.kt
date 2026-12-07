@@ -80,10 +80,10 @@ class CollectionFragment : ViewBindingFragment<FragmentCollectionBinding>(Fragme
                 if (collection == CollectionSource.Favorites) EventTracker.Screen.FAVORITES else EventTracker.Screen.PLAYLIST,
             )
         }
-        requireActivity().loadRequestedPostNavigationInterstitial(savedInstanceState, position = TAG)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        loadRequestedPostNavigationInterstitial(savedInstanceState)
         if ((collection as? CollectionSource.Playlist)?.id == INVALID_PLAYLIST_ID) {
             navigator.navigateUp()
             return
@@ -180,7 +180,7 @@ class CollectionFragment : ViewBindingFragment<FragmentCollectionBinding>(Fragme
             AdSwitchKey.PLAYLIST_DETAIL_BOTTOM_NATIVE
         }
         if (state.tracks.isNotEmpty() && AdSlotSwitchController.isEnabled(nativeAdSwitchKey)) {
-            bottomAdController?.loadOnce(position = TAG)
+            bottomAdController?.loadOnce(position = nativeAdSwitchKey)
         }
     }
 

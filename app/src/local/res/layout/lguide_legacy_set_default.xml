@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher Guide 0.1.1-debug01 override: allow the full product name to wrap. -->
+<!--
+    旧版引导页2（launcher_onboarding_config 中 enabled=false，默认即自然量用户）：
+    还原 SDK 内置引导的页面2，素材取自打 SDK 用的源图（novi_* → guide_legacy_*）。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/lguide_legacy_bg" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/guideLegacyScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="true"
+        android:fillViewport="true"
+        android:overScrollMode="never">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/guideLegacyCharacter"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="8dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/lguide_legacy_character"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/guideLegacyPrompt"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:gravity="center"
+                android:shadowColor="@color/lguide_legacy_text_shadow"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:textColor="@color/lguide_legacy_prompt_text"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/guideLegacyCharacter" />
+
+            <!-- 手机框（868×1211 切图，底部渐隐，可被下方按钮覆盖） -->
+            <FrameLayout
+                android:id="@+id/guideLegacyPhone"
+                android:layout_width="280dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/guideLegacyPrompt">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/lguide_legacy_phone" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="22dp"
+                    android:paddingTop="40dp"
+                    android:paddingEnd="22dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="@string/lguide_legacy_default_home_app"
+                        android:textColor="@color/lguide_legacy_title"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <!-- 选中行：切图自带右侧单选，左侧补应用图标与名称 -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="14dp"
+                        android:background="@drawable/lguide_legacy_row_selected">
+
+                        <ImageView
+                            android:id="@+id/guideLegacyAppIcon"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_gravity="center_vertical"
+                            android:layout_marginStart="8dp"
+                            android:importantForAccessibility="no" />
+
+                        <TextView
+                            android:id="@+id/guideLegacyAppName"
+                            android:includeFontPadding="false"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_vertical"
+                            android:layout_marginStart="42dp"
+                            android:layout_marginEnd="36dp"
+                            android:maxLines="2"
+                            android:textColor="@color/lguide_legacy_selected_text"
+                            android:textSize="15sp" />
+                    </FrameLayout>
+
+                    <!-- 未选中行：切图自带灰色图标占位与单选 -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/lguide_legacy_row_other">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_vertical"
+                            android:layout_marginStart="42dp"
+                            android:text="@string/lguide_legacy_other_app"
+                            android:textColor="@color/lguide_legacy_other_text"
+                            android:textSize="15sp" />
+                    </FrameLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- 两行选项的底部位置：屏幕较矮时按钮不压住选项，改为整体滚动 -->
+            <Space
+                android:id="@+id/guideLegacyRowsBottom"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="180dp"
+                app:layout_constraintStart_toStartOf="@id/guideLegacyPhone"
+                app:layout_constraintTop_toTopOf="@id/guideLegacyPhone" />
+
+            <TextView
+                android:id="@+id/guideLegacyContinue"
+                style="@style/Lguide.Widget.LegacyButton"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginBottom="10dp"
+                android:text="@string/lguide_legacy_continue"
+                app:layout_constraintBottom_toTopOf="@id/guideLegacySkip"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/guideLegacyRowsBottom"
+                app:layout_constraintVertical_bias="1"
+                app:layout_constraintVertical_chainStyle="packed" />
+
+            <TextView
+                android:id="@+id/guideLegacySkip"
+                style="@style/Lguide.Widget.LegacyButton"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/lguide_legacy_btn_sec"
+                android:text="@string/lguide_skip_for_now"
+                app:layout_constraintBottom_toTopOf="@id/guideLegacyFooter"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/guideLegacyContinue" />
+
+            <include
+                android:id="@+id/guideLegacyFooter"
+                layout="@layout/lguide_footer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</FrameLayout>

@@ -53,7 +53,7 @@ class SettingsFragment : ViewBindingFragment<FragmentSettingsBinding>(FragmentSe
         viewModel.state.collectWhileStarted(::render)
         // 设置操作不使用插屏；底部原生广告失败时容器自动隐藏。
         if (AdSlotSwitchController.isEnabled(AdSwitchKey.SETTINGS_BOTTOM_NATIVE)) {
-            requireActivity().loadNative(binding.adContainer, position = TAG)
+            requireActivity().loadNative(binding.adContainer, position = AdSwitchKey.SETTINGS_BOTTOM_NATIVE)
         }
     }
 

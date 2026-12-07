@@ -37,6 +37,8 @@
     <color name="lp_overlay_fill">#10FFFFFF</color>
     <color name="lp_overlay_stroke">#18FFFFFF</color>
     <color name="lp_overlay_pressed">#1FFFFFFF</color>
+    <!-- Dark feedback on the bright amber controls, matching their content color. -->
+    <color name="lp_ripple_on_accent">#1F24180F</color>
     <color name="lp_sheet_handle">#42FFFFFF</color>
     <color name="lp_header_button_fill">#25FFFFFF</color>
     <color name="lp_header_button_stroke">#35FFFFFF</color>

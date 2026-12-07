@@ -2,6 +2,7 @@ package com.amberwave.player.core.analytics
 
 import com.amberwave.catalog.model.CatalogPlatform
 import java.util.Locale
+import net.corekit.core.report.ReportDataManager
 
 /**
  * 音乐业务埋点的唯一出口。
@@ -138,7 +139,7 @@ internal object EventTracker {
         report(EVENT_PLAYBACK_ERROR, playbackErrorParameters(platform, errorCode))
     }
 
-    /** 错误码统一按字符串上报；上游缺失或只传空白时使用 500，保证事件字段始终存在。 */
+    /** Only numeric Media3 codes are reported, never exception messages or URLs. */
     internal fun playbackErrorParameters(platform: CatalogPlatform?, errorCode: Any?): Map<String, Any> = mapOf(
         KEY_PLATFORM to platform.analyticsValue(),
         KEY_ERROR_CODE to errorCode.normalizedPlaybackErrorCode(),
@@ -218,18 +219,19 @@ internal object EventTracker {
     private fun CatalogPlatform?.analyticsValue(): String =
         this?.name?.lowercase(Locale.ROOT) ?: PLATFORM_LOCAL_OR_UNKNOWN
 
-    private fun Any?.normalizedPlaybackErrorCode(): String =
-        this?.toString()?.trim()?.takeIf(String::isNotEmpty) ?: FALLBACK_PLAYBACK_ERROR_CODE
+    private fun Any?.normalizedPlaybackErrorCode(): Int =
+        this?.toString()?.trim()?.toIntOrNull() ?: FALLBACK_PLAYBACK_ERROR_CODE
 
     private fun String?.normalizedSettingsValue(): String =
         this?.trim()?.takeIf(String::isNotEmpty)?.lowercase(Locale.ROOT) ?: SYSTEM_LANGUAGE_VALUE
 
-    /** 埋点依赖已从业务链路解耦；保留入口以避免页面层散落条件分支。 */
-    @Suppress("UNUSED_PARAMETER")
-    private fun report(eventName: String, parameters: Map<String, Any>) = Unit
+    /** Reporting failures are isolated from all music interactions. */
+    private fun report(eventName: String, parameters: Map<String, Any>) {
+        runCatching { ReportDataManager.reportData(eventName, parameters) }
+    }
 
     private const val PLATFORM_LOCAL_OR_UNKNOWN = "local_or_unknown"
-    private const val FALLBACK_PLAYBACK_ERROR_CODE = "500"
+    private const val FALLBACK_PLAYBACK_ERROR_CODE = 500
     private const val SYSTEM_LANGUAGE_VALUE = "system"
 
     private const val EVENT_SCREEN_VIEW = "music_screen_view"
