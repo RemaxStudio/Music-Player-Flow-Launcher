@@ -16,10 +16,8 @@ plugins {
 
 launcherGuide { generateBridge.set(false) }
 
-// Keep the guide's debug delivery confined to the local channel.
-configurations.named("implementation") {
-    withDependencies { removeAll { it.group == "com.remax" && it.name == "launcher-guide" } }
-}
+// The guide plugin adds the same AAR to both channels; the shared host and
+// layout overrides in src/main keep their onboarding behavior aligned.
 
 // Release builds are opt-in; normal local tasks only expose LocalDebug.
 val enableGoogleRelease = providers.gradleProperty("enableGoogleRelease").orNull == "true"
@@ -40,7 +38,8 @@ glassHost {
         listOf(
             "com.amberwave.player.HostActivity",
             "com.amberwave.player.feature.actions.DeleteAudioActivity",
-        ) + if (enableGoogleRelease) emptyList() else listOf("com.remax.launcherguide.LauncherGuideActivity")
+            "com.remax.launcherguide.LauncherGuideActivity",
+        )
     )
 }
 
@@ -109,6 +108,7 @@ androidComponents {
             appActivityClasses.set(listOf(
                 "com.amberwave.player.HostActivity",
                 "com.amberwave.player.feature.actions.DeleteAudioActivity",
+                "com.remax.launcherguide.LauncherGuideActivity",
             ))
             sdkVersion.set(googleReleaseGlassSdkVersion)
             coordinate.set("com.glass.launcher:$googleReleaseGlassSdkModule:$googleReleaseGlassSdkVersion")
@@ -434,7 +434,6 @@ room {
 }
 
 dependencies {
-    "localImplementation"("com.remax:launcher-guide:0.1.1-debug01")
     // The host plugin adds the SDK; its BOM aligns the delivery's supporting modules.
     "localImplementation"(platform("com.glass.launcher:com.leafmotivation.quizguessoncolor-MusicPlayerFlowLauncher-bom:1.0.0"))
     implementation(libs.androidx.core.ktx)

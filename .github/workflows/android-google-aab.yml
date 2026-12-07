@@ -297,6 +297,11 @@ jobs:
           TARGET_AAB: ${{ steps.rename_aab.outputs.target_aab }}
         run: python3 scripts/prepare-aab-artifact.py "$TARGET_AAB" "$SIGNING_PROPERTIES_PATH"
 
+      - name: Verify custom launcher guide is packaged
+        env:
+          TARGET_AAB: ${{ steps.rename_aab.outputs.target_aab }}
+        run: python3 scripts/verify-launcher-guide.py "$TARGET_AAB"
+
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
         with:

@@ -15,7 +15,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
-/** LocalDebug only: the guide AAR depends on this contract, not on Novi or remax-core. */
+/** Shared by LocalDebug and GoogleRelease; all guide exits use the same rules. */
 internal object GlassLauncherGuideHost : LauncherGuideHost {
     private lateinit var application: Application
     @Volatile private var remoteUpdated = false

@@ -4,8 +4,8 @@
 
 - 引导插件和 AAR：`com.remax.launcher-guide` / `com.remax:launcher-guide:0.1.1-debug01`。
 - LocalDebug 的 Glass SDK、BOM 和 integration ZIP 使用 `com.leafmotivation.quizguessoncolor-MusicPlayerFlowLauncher:1.0.2`，宿主插件仍为 `1.0.13`。通过 LocalDebug 配置覆盖插件的全局默认版本；生成的 facade 同步使用 `1.0.2`。
-- GoogleRelease 使用独立交付 `com.online.music.audio.stream.songs.player-MusicPlayerFlowLauncherRelease:1.0.0` 及同名 `-bom:1.0.0`，并同步覆盖生成 facade 的目标包名与坐标。插件的 AAR / integration ZIP artifact selector 保留，Local BOM 不进入 GoogleRelease。GoogleRelease 通过显式 `-PenableGoogleRelease=true` 启用，使用正式 Launcher SDK 自带引导，不引入 LocalDebug 的自定义引导 AAR。
-- 参考 LiveWallpaperGlowLauncher，关闭自动 Novi 桥接，使用 `src/local` 中的 `GlassLauncherGuideHost`。
+- GoogleRelease 使用独立交付 `com.online.music.audio.stream.songs.player-MusicPlayerFlowLauncherRelease:1.0.0` 及同名 `-bom:1.0.0`，并同步覆盖生成 facade 的目标包名与坐标。插件的 AAR / integration ZIP artifact selector 保留，Local BOM 不进入 GoogleRelease。GoogleRelease 通过显式 `-PenableGoogleRelease=true` 启用，与 LocalDebug 共用 `com.remax:launcher-guide:0.1.1-debug01`、资源、Host 实现和出口规则。
+- 参考 LiveWallpaperGlowLauncher，关闭自动 Novi 桥接，使用 `src/main` 中的 `GlassLauncherGuideHost`。
 - 默认只启用 `localDebug`；CI 显式传入 `-PenableGoogleRelease=true` 时只启用 `googleRelease`。业务广告初始化代码及布局共用 `src/main`。
 - Application 在 Glass `onCreate` 后、`initialize` 前安装引导；宿主显式 Adjust 初始化由引导请求且等待 Glass 初始化完成。
 
@@ -41,7 +41,7 @@
 - 透明插图等比缩放并补透明边；背景等比裁切；非透明背景合成至黑色；图片按 SDK 体积上限压缩为 WebP。
 - 旧版按钮去掉原有 1px 九宫格边框，插件重新生成拉伸标记。
 - 提供的扁平颜色 JSON 包装为 SDK 要求的 `colors` 对象；文案保留原始翻译，未使用 Figma 的占位文字。
-- 产品名称统一为 `Music Player Flow Launcher`，系统标签与业务首页共用 `app_name`；10 种语言的音乐权限提示使用同一完整名称。`src/local/res/layout` 覆盖引导 SDK 的加载页和旧版引导选项布局，允许名称换行，避免被单行省略。
+- 产品名称统一为 `Music Player Flow Launcher`，系统标签与业务首页共用 `app_name`；10 种语言的音乐权限提示使用同一完整名称。`src/main/res/layout` 为两个渠道共同覆盖引导 SDK 的加载页和旧版引导选项布局，允许名称换行，避免被单行省略。
 
 ## 验证方式
 
@@ -76,3 +76,11 @@ Music 与 LiveWallpaperGlowLauncher 的 local `google-services.json` 当前使�
 用户明确授权 GoogleRelease 打包后，`.github/workflows/android-google-aab.yml` 运行 `:app:bundleGoogleRelease -PenableGoogleRelease=true`。Glass 和引导插件的仓库凭据通过 GitHub Secrets 注入，不提交到源码。
 
 上传前执行 `scripts/prepare-aab-artifact.py`：移除 AAB 内的 R8/ProGuard mapping 及旧签名，使用同一上传密钥重新签名，再严格验证签名、ZIP 完整性、无 mapping 和所有应用文件内容保持一致。任一检查失败即停止上传。Actions artifact 只包含最终 AAB，不上传 outputs/mapping 目录。
+
+## 两渠道引导一致性修复（2026-12-07）
+
+移除 GoogleRelease 的空 Host，实现和 `lguide_loading.xml`、`lguide_legacy_set_default.xml` 统一放到 `src/main`；引导插件的公共 AAR 依赖不再移除。两个渠道都将 `LauncherGuideActivity` 纳入 Glass 宿主 Activity 声明名单，Application 沿用相同初始化顺序。SDK 交付仍按产品身份分开：LocalDebug Glass 1.0.2，GoogleRelease Glass 1.0.0。
+
+CI 在上传前运行 `scripts/verify-launcher-guide.py`，检查 AAB 中存在引导 Activity、DEX 实现、布局、全部项目引导图片以及一致的默认流程配置；缺项即阻止上传。该检查可识别并拒绝之前不含自定义引导的 AAB。原有无 mapping 检查及签名验证保持执行。
+
+两个渠道使用各自 Firebase 身份。共用代码、素材、默认值和同等归因/云控下的行为；后台实际下发值仍可能造成新旧分支或文案差异，不通过屏蔽云控来伪造一致性。
